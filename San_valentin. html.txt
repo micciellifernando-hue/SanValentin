@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Valentín 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    /* Corazones */
+    .heart-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-bg span {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 20px;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 360px;
+      padding: 30px 20px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #ff3b6f;
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff3b6f;
+      color: white;
+      font-weight: bold;
+    }
+
+    #no {
+      background: #ddd;
+      position: relative;
+    }
+
+    .invitation {
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    .invitation p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .heart {
+      font-size: 35px;
+      color: red;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corazones animados -->
+  <div class="heart-bg" id="hearts"></div>
+
+  <div class="container">
+    <div class="card">
+      <h1>¿Querés ser mi San Valentín? 💘</h1>
+
+      <div id="buttons">
+        <button id="yes">Sí 💖</button>
+        <button id="no">No 😅</button>
+      </div>
+
+      <div class="invitation" id="invitation">
+        <div class="heart">❤️❤️❤️</div>
+        <p><strong>Cita el 20 de febrero</strong></p>
+        <p><strong>Hora:</strong> 20:00</p>
+        <p><strong>Vestimenta:</strong> Elegante ✨</p>
+        <p><strong>Te Ammoo 💕</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="music" loop>
+    <source src="punaladas.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const invitation = document.getElementById("invitation");
+    const buttons = document.getElementById("buttons");
+    const music = document.getElementById("music");
+    const hearts = document.getElementById("hearts");
+
+    // Corazones dinámicos
+    function createHeart() {
+      const span = document.createElement("span");
+      span.innerHTML = "❤️";
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.fontSize = Math.random() * 20 + 15 + "px";
+      span.style.animationDuration = Math.random() * 3 + 6 + "s";
+      hearts.appendChild(span);
+
+      setTimeout(() => span.remove(), 8000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // Botón No escapa
+    function moveNo() {
+      const x = Math.random() * 150 - 75;
+      const y = Math.random() * 150 - 75;
+      noButton.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noButton.addEventListener("mouseover", moveNo);
+    noButton.addEventListener("touchstart", moveNo);
+
+    // Botón Sí
+    yesButton.addEventListener("click", () => {
+      buttons.style.display = "none";
+      invitation.style.display = "block";
+      music.play();
+    });
+  </script>
+
+</body>
+</html>
